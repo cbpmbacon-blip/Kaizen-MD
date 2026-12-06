@@ -1,34 +1,39 @@
-# CMSE-201-Semester-Project-Jay-Reddy-Molecular-Dynamics
-### NEW! V1.1.0!!
-Here is a list of all of the new changes since the last project proposal file:
+# Kaizen MD (for CMSE 201-008 FS2026 Semester Project)
+### NEW! V1.0.0!!
 
 Whats New:
-- Units!! This is an Argon model
-- New Force Field Calculation
-- Temperature and Pressure Readouts (Not confirmed accurate)
-- Working velocity distribution
-- Improved feature selection menu
-- Working on simulation logs
-- Working on tensor logs for alternate data-analysis methods
-- Improved visualization loop
+- My first fully working model!!
+- temperature and pressure readouts
+- terminal output updates
+- graph updates
+- ease of use improvements
 
 Going Forward: 
-- verifying boltzmann distribution
-- verifying temperature and pressure readouts
-- auto calculation of ideal gas law for deviation analysis
-- front end?? (if i have time)
+- front end??
 - HDF5 files for logs and tensor printouts
-- timestep auto calculation + optimization?
+- better force calculations
+- rotational motion
+- monte-carlo simulation? ooh ahh
 
 Assumptions: 
 - Elastic and Smooth Walls
 - Spherical particles with spherical force fields
 - No rotational motion
-- 2 Femtosecond timesteps
 - Rounding/cutoff error due to GPU architecture (float 32 precision)
 - Verlet integration
 - 12-6 Lennard Jones Potential (mathematical approximation)
 - No loss of KE 
 - No gravity
-- My code works correctly 
-- isotropic, homogenous fluid (not inviscid)
+- isotropic, homogenous fluid
+
+Usage Instructions:
+- Conda env recommended, hopefully a package install list will be coming soon
+- Requires ffmpeg download see here (https://ffmpeg.org/download.html) or use instructions below 
+    - Windows: Win + R, Winget install ffmpeg, Ok
+    - Linux Debian / LMDE 7 "gigi": sudo apt update && sudo apt install ffmpeg
+    - MacOs (with homebrew): brew install ffmpeg
+- Changing variable values
+    - Feel free to change the following list of values to fit your simulation needs
+        - gas_name, e_kb, sigma_A, mass, anything in the simulation controls panel, anything in the simulation outputs panel, or the output file names
+        - changing anything else may break the simulation
+- Run in your env!
