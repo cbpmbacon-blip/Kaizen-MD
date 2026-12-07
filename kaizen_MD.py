@@ -28,23 +28,24 @@ torch.set_default_dtype(torch.float32) # line from claude
 # ===== GAS CONSTANTS ===== #
 gas_name = "argon"
 e_kb = 93.3                        # epsilon / k
-boltzmann = 0.008314               # Da * nm^2 * ps^-2 * K^-1
 sigma_A = 3.542                    # angstroms
-epsilon = e_kb * boltzmann         
 mass = 39.948                      # Da (Dalton)
+# =====
+boltzmann = 0.008314               # Da * nm^2 * ps^-2 * K^-1
+epsilon = e_kb * boltzmann            
 inv_mass = 1 / mass                # Da^-1
 sigma_nm = sigma_A / 10            # nm
 
 # ===== SIMULATION CONTROLS (N, P, K, timestep, ect) ===== #
 # Feel free to change these (currently set to STP)
-ex_pressure_atm = 8
-ex_temp = 400
+ex_pressure_atm = 1
+ex_temp = 273.15
 n_part = 1000 
 
-dt = 0.01              # picoseconds       # time step between frames
+dt = 0.01              # picoseconds        # time step between frames
 n_steps = 3500                              # number of calculations performed
 print_steps = 1                             # every modulo of calculations which samples of data are taken
-skip_steps = 300
+skip_steps = 300                            # skips equilibriating steps
 threshold = 0.8                             # percentage threshold of sigma_nm at which particle positions are init     
 
 # ===== SIMULATION OUTPUTS ===== #
