@@ -37,3 +37,7 @@ Usage Instructions:
         - gas_name, e_kb, sigma_A, mass, anything in the simulation controls panel, anything in the simulation outputs panel, or the output file names
         - changing anything else may break the simulation
 - Run in your env!
+
+Change Log:
+    - V1.0.1: 
+        - Small fix for the final loop - acceleration init calculation "bug"
