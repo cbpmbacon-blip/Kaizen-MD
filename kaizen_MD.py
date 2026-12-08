@@ -105,8 +105,7 @@ print("RSA cycles =", cycles, "---", datetime.now().strftime("%H:%M:%S:%f"))
 if threshold < 0.5:
     print("warning: RSA threshold below recommended minimum")
 
-a = torch.zeros((n_part, 3))                                 
-new_a = None  
+a = torch.zeros((n_part, 3))                                  
 
 ids = torch.arange(n_part)  
 ids_pairs = torch.combinations(ids, 2)   
@@ -241,26 +240,25 @@ with writer.saving(fig = fig, outfile = plt_filename, dpi = 100):
     p_list = []
     t_list = []
     scl_v = torch.linalg.norm(v, dim = 1)
+    a = comp_a(n_part, ids_pairs, r, epsilon, sigma_nm, inv_mass)
     for steps in range(n_steps):
-        if steps != 0:
-            a = comp_a(n_part, ids_pairs, r, epsilon, sigma_nm, inv_mass)
-            r, v, a, Fx, Fy, Fz = run_it_down(r, v, dt, a, n_part, ids_pairs, epsilon, sigma_nm, inv_mass, est_box_r_size)
-            if steps > skip_steps:
-                if steps % print_steps == 0:
-                    if visualization == True:
-                        cloud.points = r.cpu().numpy()
-                        pl.write_frame()
-                    if velocity_distribution == True:
-                        scl_v = torch.linalg.norm(v, dim = 1)
-                        ax.clear()
-                        ax.hist(scl_v.cpu().numpy(), bins = bins, rwidth = 0.9)
-                        writer.grab_frame()
-                    if temperature_calc == True:
-                        inst_temp = comp_temp(mass, v, boltzmann)
-                        t_list.append(inst_temp.cpu())
-                    if pressure_calc == True:
-                        inst_pressure = wall_coll_pressure(Fx, Fy, Fz, mass, dt)
-                        p_list.append(inst_pressure.cpu())
+        r, v, a, Fx, Fy, Fz = run_it_down(r, v, dt, a, n_part, ids_pairs, epsilon, sigma_nm, inv_mass, est_box_r_size)
+        if steps > skip_steps:
+            if steps % print_steps == 0:
+                if visualization == True:
+                    cloud.points = r.cpu().numpy()
+                    pl.write_frame()
+                if velocity_distribution == True:
+                    scl_v = torch.linalg.norm(v, dim = 1)
+                    ax.clear()
+                    ax.hist(scl_v.cpu().numpy(), bins = bins, rwidth = 0.9)
+                    writer.grab_frame()
+                if temperature_calc == True:
+                    inst_temp = comp_temp(mass, v, boltzmann)
+                    t_list.append(inst_temp.cpu())
+                if pressure_calc == True:
+                    inst_pressure = wall_coll_pressure(Fx, Fy, Fz, mass, dt)
+                    p_list.append(inst_pressure.cpu())
 pl.close()
 
 print("simulation finished, beginning data analysis", "---", datetime.now().strftime("%H:%M:%S:%f"))
