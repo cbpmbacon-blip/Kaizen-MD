@@ -41,3 +41,5 @@ Usage Instructions:
 Change Log:
     - V1.0.1: 
         - Small fix for the final loop - acceleration init calculation "bug"
+    - V1.0.2
+        - 
