@@ -39,12 +39,14 @@ Usage Instructions:
 - Run in your env!
 
 Change Log:
-    - V1.0.1: 
-        - Small fix for the final loop - acceleration init calculation "bug"
-    - V1.0.2
-        - class for gasses
-        - headings removed
-        - removed redundant print statements
-        - atm analysis output
-        - loading bar
-        - im sure there's a few other things i fixed as well but they escape me now
+
+- V1.0.1:
+    - Small fix for the final loop - acceleration init calculation "bug"
+        
+- V1.0.2
+    - class for gasses
+    - headings removed
+    - removed redundant print statements
+    - atm analysis output
+    - loading bar
+    - im sure there's a few other things i fixed as well but they escape me now
