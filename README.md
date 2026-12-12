@@ -1,19 +1,11 @@
 # Kaizen MD (for CMSE 201-008 FS2026 Semester Project)
-### NEW! V1.0.0!!
-
-Whats New:
-- My first fully working model!!
-- temperature and pressure readouts
-- terminal output updates
-- graph updates
-- ease of use improvements
+### NEW! V1.0.2!! (see changelog for updates)
 
 Going Forward: 
 - front end??
 - HDF5 files for logs and tensor printouts
 - better force calculations
 - rotational motion
-- monte-carlo simulation? ooh ahh
 
 Assumptions: 
 - Elastic and Smooth Walls
