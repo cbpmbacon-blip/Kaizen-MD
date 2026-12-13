@@ -7,16 +7,21 @@ Going Forward:
 - better force calculations
 - rotational motion
 
-Assumptions: 
-- Elastic and Smooth Walls
-- Spherical particles with spherical force fields
-- No rotational motion
-- Rounding/cutoff error due to GPU architecture (float 32 precision)
-- Verlet integration
-- 12-6 Lennard Jones Potential (mathematical approximation)
-- No loss of KE 
-- No gravity
-- isotropic, homogenous fluid
+List of Current Features/Assumptions
+- NVE (microcanonical) MD ensemble 
+- 12-6 Lennard-Jones Potentials
+- Fixed boundary conditions
+- Discrete timesteps
+- Random sequential addition position initialization 
+- Mean-Squared velocity temperature calculation
+- Momentum/Impulse pressure calculations (not virial)
+- Elastic and smooth walls/ wall collisions
+- Isotropic homogeneous gasses
+- Translational motion only
+- Verlet Integration
+- Zero gravity
+- Possible rounding/cutoff errors due to 32-bit float
+- Only some quantum effects are modeled, mainly london dispersion forces and pauli repulsive forces. (electrostatics, dipole - dipole, dipole-ion, ion-ion, ect, and hydrogen bonding is not modeled)
 
 Usage Instructions:
 - Conda env recommended, hopefully a package install list will be coming soon
@@ -24,10 +29,6 @@ Usage Instructions:
     - Windows: Win + R, Winget install ffmpeg, Ok
     - Linux Debian / LMDE 7 "gigi": sudo apt update && sudo apt install ffmpeg
     - MacOs (with homebrew): brew install ffmpeg
-- Changing variable values
-    - Feel free to change the following list of values to fit your simulation needs
-        - gas_name, e_kb, sigma_A, mass, anything in the simulation controls panel, anything in the simulation outputs panel, or the output file names
-        - changing anything else may break the simulation
 - Run in your env!
 
 Change Log:
@@ -36,9 +37,10 @@ Change Log:
     - Small fix for the final loop - acceleration init calculation "bug"
         
 - V1.0.2
-    - class for gasses
-    - headings removed
-    - removed redundant print statements
-    - atm analysis output
-    - loading bar
+    - Dataclass for gasses
+    - Headings removed
+    - Removed redundant print statements
+    - Atm analysis output
+    - Loading bar
+    - Boolean redundancy removed
     - im sure there's a few other things i fixed as well but they escape me now
