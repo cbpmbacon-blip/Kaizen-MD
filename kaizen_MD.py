@@ -80,7 +80,7 @@ if velocity_distribution:
 ex_pressure_Da = ex_pressure_atm / 16.3882464
 calc_vol = (n_part * boltzmann * ex_temp) / (ex_pressure_Da)
 est_box_r_size = calc_vol ** (1/3)
-est_part_vel = ((8 * boltzmann * ex_temp) / (math.pi * Gas.mass)) ** 0.5
+est_part_vel = ((8 * boltzmann * ex_temp) / (math.pi * input_gas.mass)) ** 0.5
 
 print("computing position random sequential addition", "---", datetime.now().strftime("%H:%M:%S:%f"))
 
@@ -114,7 +114,7 @@ ids_pairs = torch.combinations(ids, 2)
 
 print("initializing particle velocities", "---", datetime.now().strftime("%H:%M:%S:%f"))
 
-sig_const = ((boltzmann * ex_temp) / Gas.mass) ** 0.5
+sig_const = ((boltzmann * ex_temp) / input_gas.mass) ** 0.5
 v_ini = (torch.randn(n_part, 3) * sig_const)
 
 
@@ -200,7 +200,7 @@ def run_it_down(r: Tensor, v: Tensor, a: Tensor, ids_pairs: Tensor,
 
 if rcheck:
     sigma_check_vals = torch.pdist(r)
-    rmin = threshold * Gas.sigma_nm
+    rmin = rsa_threshold * input_gas.sigma_nm
     if torch.any(sigma_check_vals < (rmin)):
         pos_check = False
         raise SystemExit("error: position check failed, RSA positioning failed. please retry or check RSA args")
