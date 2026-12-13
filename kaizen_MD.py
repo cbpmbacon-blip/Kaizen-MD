@@ -26,21 +26,28 @@ device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 torch.set_default_device(device)
 torch.set_default_dtype(torch.float32) # line from claude
 
+boltzmann = 0.008314
 
+@dataclass
 class Gas:
-    name: str = "argon"
-    
-    e_kb: float = 93.3                 # Da * nm^2 * ps^-2 * K^-1
-    boltzmann: float = 0.008314        
-    sigma_A: float = 3.542                    # angstroms
+    ep_x_kb: float                 # Da * nm^2 * ps^-2 * K^-1
+    boltzmann: float       
+    sigma_A: float                     # angstroms
 
-    epsilon: float = e_kb * boltzmann         
-    mass: float = 39.948                      # Da (Dalton)
-    inv_mass: float = 1 / mass                # Da^-1
-    sigma_nm: float = sigma_A / 10            # nm
+    epsilon: float           
+    mass: float                   # Da (Dalton)
+    inv_mass: float                # Da^-1
+    sigma_nm: float            # nm
 
+argon = Gas(93.3, boltzmann, 3.542, 0.008314*0.008314, 39.948, 1/39.948, 3.542/10)
+nitrogen = None
+oxygen = None
+neon = None
+acetone = None
+water = None
+fluorine = None
 
-boltzmann = 0.008314 
+input_gas = argon
 ex_pressure_atm = 1
 ex_temp = 273.15
 n_part = 1000 
@@ -126,7 +133,7 @@ def comp_temp(m: float, v: Tensor, kb: float) -> float:
     return temp
 
 
-init_temp = comp_temp(Gas.mass, v_cmv, boltzmann)
+init_temp = comp_temp(input_gas.mass, v_cmv, boltzmann)
 v_scal_fac = (ex_temp / init_temp) ** 0.5
 v = v_cmv * v_scal_fac
 
@@ -222,10 +229,10 @@ with writer.saving(fig = fig, outfile = plt_filename, dpi = 100):
     p_list = []
     t_list = []
     scl_v = torch.linalg.norm(v, dim = 1)
-    a = comp_a(n_part, ids_pairs, r, Gas.epsilon, Gas.sigma_nm, Gas.inv_mass)
+    a = comp_a(n_part, ids_pairs, r, input_gas.epsilon, input_gas.sigma_nm, input_gas.inv_mass)
     for steps in tqdm(range(n_steps), leave = False, colour = "#5b8ebe"):
         r, v, a, Fx, Fy, Fz = run_it_down(r, v, a, ids_pairs, 
-                                          dt, Gas.epsilon, Gas.sigma_nm, Gas.inv_mass, est_box_r_size, 
+                                          dt, input_gas.epsilon, input_gas.sigma_nm, input_gas.inv_mass, est_box_r_size, 
                                           n_part)
         if steps > skip_steps:
             if steps % sample_steps == 0:
@@ -238,10 +245,10 @@ with writer.saving(fig = fig, outfile = plt_filename, dpi = 100):
                     ax.hist(scl_v.cpu().numpy(), bins = bins, rwidth = 0.9)
                     writer.grab_frame()
                 if temperature_calc:
-                    inst_temp = comp_temp(Gas.mass, v, boltzmann)
+                    inst_temp = comp_temp(input_gas.mass, v, boltzmann)
                     t_list.append(inst_temp.cpu())
                 if pressure_calc:
-                    inst_pressure = wall_coll_pressure(Fx, Fy, Fz, Gas.mass, dt)
+                    inst_pressure = wall_coll_pressure(Fx, Fy, Fz, input_gas.mass, dt)
                     p_list.append(inst_pressure.cpu())
 pl.close()
 
